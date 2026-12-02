@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-papel="visitante">
+
+<!-- Tela de login -->
+<section id="login">
+  <div class="login-caixa">
+    <div class="marca">
+      <span class="lombada" aria-hidden="true"></span>
+      <h1>Biblioteca<br>Escolar</h1>
+    </div>
+    <div class="abas">
+      <button type="button" class="aba ativo" data-tipo="leitor">Aluno</button>
+      <button type="button" class="aba" data-tipo="bibliotecario">Bibliotecário</button>
+    </div>
+    <form id="formLogin">
+      <label><span id="rotuloId">Matrícula</span>
+        <input name="id" required autocomplete="username"></label>
+      <label>Senha
+        <input name="senha" type="password" required autocomplete="current-password"></label>
+      <button class="primario">Entrar como aluno</button>
+    </form>
+    <p class="dica" id="dica">Para testar: matrícula MAT-1001, senha 1234.</p>
+  </div>
+</section>
+
+<aside class="lateral">
+  <div class="marca">
+    <span class="lombada" aria-hidden="true"></span>
+    <h1>Biblioteca<br>Escolar</h1>
+  </div>
+
+  <div class="sessao">
+    <strong id="nomeLogado"></strong>
+    <span id="papelLogado"></span>
+    <button type="button" id="sair" class="btn claro pequeno">Sair</button>
+  </div>
+
+  <nav id="menu">
+    <button data-view="acervo" class="ativo">Acervo</button>
+    <button data-view="emprestimos">Empréstimos</button>
+    <button data-view="historico" class="so-leitor">Meu histórico</button>
+    <button data-view="gerenciar" class="so-bib">Livros e exemplares</button>
+    <button data-view="usuarios" class="so-bib">Usuários</button>
+  </nav>
+</aside>
+
+<main>
+  <!-- RF05, RF06: acervo e empréstimo -->
+  <section id="acervo" class="view">
+    <header class="topo">
+      <h2>Acervo</h2>
+      <input type="search" id="busca" placeholder="Buscar por título, gênero ou ISBN">
+    </header>
+    <div id="listaLivros" class="grade"></div>
+  </section>
+
+  <!-- RF07, RF08, RF10: empréstimos -->
+  <section id="emprestimos" class="view" hidden>
+    <header class="topo">
+      <h2 id="tituloEmprestimos">Meus empréstimos</h2>
+      <select id="filtroLeitor" class="so-bib"></select>
+    </header>
+    <div id="listaEmprestimos" class="tabela-wrap"></div>
+  </section>
+
+  <!-- RF09: histórico -->
+  <section id="historico" class="view" hidden>
+    <header class="topo"><h2>Meu histórico</h2></header>
+    <div id="listaHistorico" class="tabela-wrap"></div>
+  </section>
+
+  <!-- RF01, RF02, RF10: cadastro de livros e exemplares -->
+  <section id="gerenciar" class="view" hidden>
+    <header class="topo"><h2>Livros e exemplares</h2></header>
+    <div class="duas">
+      <form id="formLivro" class="cartao">
+        <h3>Novo livro</h3>
+        <label>ISBN <input name="isbn" required></label>
+        <label>Título <input name="titulo" required></label>
+        <label>Editora <input name="editora" required></label>
+        <label>Gênero <input name="genero" required></label>
+        <button class="primario">Cadastrar livro</button>
+      </form>
+      <form id="formExemplar" class="cartao">
+        <h3>Novo exemplar</h3>
+        <label>Livro <select name="isbn" id="selLivro" required></select></label>
+        <label>Código do exemplar <input name="codigo" required placeholder="Ex.: DC-003"></label>
+        <button class="primario">Cadastrar exemplar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RF03, RF04: usuários -->
+  <section id="usuarios" class="view" hidden>
+    <header class="topo"><h2>Usuários</h2></header>
+    <div class="duas">
+      <form id="formUsuario" class="cartao">
+        <h3>Novo usuário</h3>
+        <label>Tipo
+          <select name="tipo" id="tipoUsuario">
+            <option value="leitor">Leitor</option>
+            <option value="bibliotecario">Bibliotecário</option>
+          </select>
+        </label>
+        <label>Nome <input name="nome" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Senha inicial <input name="senha" type="password" required minlength="4"></label>
+        <label id="rotuloExtra">Matrícula <input name="extra" required></label>
+        <button class="primario">Cadastrar usuário</button>
+      </form>
+      <div class="cartao">
+        <h3>Cadastrados</h3>
+        <ul id="listaUsuarios" class="usuarios"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
